@@ -8,7 +8,7 @@
     <string>root</string>
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/corn/Documents/Hermes/OmniRoute/scripts/fork-sync-update.sh</string>
+        <string>__REPO_DIR__/scripts/fork-sync-update.sh</string>
     </array>
     <key>StartInterval</key>
     <integer>1800</integer>
