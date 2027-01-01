@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO_DIR="/Users/corn/Documents/Hermes/OmniRoute"
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 LOG_FILE="/tmp/omniroute-fork-sync.log"
 LOCK_FILE="/tmp/omniroute-fork-sync.lock"
 

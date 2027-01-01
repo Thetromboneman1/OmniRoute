@@ -2,7 +2,8 @@
 set -euo pipefail
 
 PLIST_LABEL="local.omniroute.fork-sync"
-PLIST_SOURCE="/Users/corn/Documents/Hermes/OmniRoute/local.omniroute.fork-sync.plist"
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+PLIST_SOURCE="$REPO_DIR/local.omniroute.fork-sync.plist"
 PLIST_TARGET="/Library/LaunchDaemons/$PLIST_LABEL.plist"
 
 if [[ "$EUID" -ne 0 ]]; then
@@ -11,6 +12,8 @@ if [[ "$EUID" -ne 0 ]]; then
 fi
 
 cp "$PLIST_SOURCE" "$PLIST_TARGET"
+# The tracked plist has a placeholder; point the installed copy at this checkout.
+/usr/libexec/PlistBuddy -c "Set :ProgramArguments:0 $REPO_DIR/scripts/fork-sync-update.sh" "$PLIST_TARGET"
 chown root:wheel "$PLIST_TARGET"
 chmod 644 "$PLIST_TARGET"
 
